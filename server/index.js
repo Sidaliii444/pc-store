@@ -14,12 +14,15 @@ dotenv.config();
 
 const app = express();
 
-connectDB().then(() => seedData());
+connectDB()
+  .then(() => seedData())
+  .catch((err) => console.error('Seed error:', err.message));
 
 const allowedOrigins = [
   process.env.CLIENT_URL,
   'http://localhost:3000',
   'http://localhost:5173',
+  'https://preeminent-zuccutto-8a23bb.netlify.app',
 ].filter(Boolean);
 
 app.use(cors({ origin: allowedOrigins }));
